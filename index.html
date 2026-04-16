@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <meta name="description" content="Aument Agency — Crecimiento real para tu marca personal. Seguidores reales, CM exclusivo y resultados garantizados."/>
+  <title>Aument Agency — Crecimiento para tu Marca Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', sans-serif; background: #080808; color: #f0f0f0; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; }
+    ::-webkit-scrollbar { width: 3px; }
+    ::-webkit-scrollbar-track { background: #080808; }
+    ::-webkit-scrollbar-thumb { background: #00c96e; }
+
+    /* NAV */
+    .ag-nav { display: flex; align-items: center; justify-content: space-between; padding: 20px 48px; border-bottom: 1px solid rgba(255,255,255,0.07); position: sticky; top: 0; z-index: 100; background: rgba(8,8,8,0.92); backdrop-filter: blur(16px); }
+    .ag-logo-text { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 18px; letter-spacing: 0.15em; color: #fff; }
+    .ag-nav-cta { background: #00c96e; color: #000; font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; border: none; padding: 10px 22px; cursor: pointer; border-radius: 2px; transition: background 0.2s; }
+    .ag-nav-cta:hover { background: #00e57a; }
+
+    /* TICKER */
+    .ag-ticker { background: #0a1a10; border-top: 1px solid rgba(0,201,110,0.15); border-bottom: 1px solid rgba(0,201,110,0.15); padding: 10px 0; overflow: hidden; }
+    .ag-ticker-track { display: flex; gap: 0; animation: ticker 20s linear infinite; width: max-content; }
+    .ag-ticker-item { font-family: 'Inter', sans-serif; font-size: 11px; letter-spacing: 0.18em; text-transform: uppercase; color: rgba(0,201,110,0.7); padding: 0 32px; white-space: nowrap; display: flex; align-items: center; gap: 10px; }
+    .ag-ticker-dot { width: 4px; height: 4px; background: #00c96e; border-radius: 50%; }
+    @keyframes ticker { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* HERO */
+    .ag-hero { text-align: center; padding: 80px 40px 60px; }
+    .ag-hero-tag { display: inline-flex; align-items: center; gap: 8px; background: rgba(0,201,110,0.1); border: 1px solid rgba(0,201,110,0.25); color: #00c96e; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; padding: 6px 16px; border-radius: 999px; margin-bottom: 28px; }
+    .ag-hero-dot { width: 6px; height: 6px; background: #00c96e; border-radius: 50%; animation: pulse 1.8s ease-in-out infinite; }
+    @keyframes pulse { 0%,100% { opacity:1; transform:scale(1); } 50% { opacity:0.4; transform:scale(1.3); } }
+    .ag-logo-wrap { width: 110px; height: 110px; margin: 0 auto 32px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: #0a1a10; border: 1px solid rgba(0,201,110,0.3); animation: floatLogo 4s ease-in-out infinite; }
+    @keyframes floatLogo { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+    .ag-globe { position: relative; width: 70px; height: 70px; }
+    .ag-globe-circle { width: 60px; height: 60px; border-radius: 50%; border: 2px solid #00c96e; position: absolute; top: 5px; left: 5px; }
+    .ag-globe-line { position: absolute; top: 5px; left: 50%; width: 1px; height: 60px; background: rgba(0,201,110,0.5); transform: translateX(-50%); }
+    .ag-globe-arc { position: absolute; top: 5px; left: 5px; width: 60px; height: 60px; border-radius: 50%; border: 1.5px solid transparent; border-top-color: rgba(0,201,110,0.5); animation: spinArc 3s linear infinite; }
+    @keyframes spinArc { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+    .ag-globe-text { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 10px; font-weight: 800; letter-spacing: 0.05em; color: #fff; text-align: center; line-height: 1.2; }
+    .ag-hero h1 { font-family: 'Syne', sans-serif; font-size: clamp(32px, 6vw, 64px); font-weight: 800; line-height: 1.0; letter-spacing: -0.02em; margin: 0 0 8px; color: #fff; }
+    .ag-hero h1 span { color: #00c96e; }
+    .ag-hero-sub { font-size: 15px; color: rgba(255,255,255,0.45); font-weight: 300; margin: 20px auto 0; max-width: 440px; line-height: 1.7; }
+
+    /* LIVE */
+    .ag-live { display: flex; align-items: center; justify-content: center; gap: 6px; margin: 32px auto 0; }
+    .ag-live-dot { width: 8px; height: 8px; background: #00c96e; border-radius: 50%; animation: pulse 1.4s ease-in-out infinite; }
+    .ag-live-text { font-size: 12px; color: rgba(255,255,255,0.4); letter-spacing: 0.1em; }
+    .ag-live-num { font-family: 'Syne', sans-serif; font-size: 12px; font-weight: 700; color: #00c96e; }
+
+    /* NOTIFICATION */
+    .ag-notif-wrap { position: relative; height: 60px; overflow: hidden; margin: 20px auto 0; max-width: 340px; }
+    .ag-notif { position: absolute; bottom: -60px; left: 0; right: 0; background: #111; border: 1px solid rgba(0,201,110,0.25); padding: 10px 16px; display: flex; align-items: center; gap: 12px; border-radius: 4px; transition: bottom 0.4s cubic-bezier(0.16,1,0.3,1), opacity 0.4s; opacity: 0; }
+    .ag-notif.show { bottom: 0; opacity: 1; }
+    .ag-notif-avatar { width: 30px; height: 30px; border-radius: 50%; background: #0a2e1a; border: 1px solid rgba(0,201,110,0.3); display: flex; align-items: center; justify-content: center; font-family: 'Syne', sans-serif; font-size: 11px; font-weight: 700; color: #00c96e; flex-shrink: 0; }
+    .ag-notif-text { font-size: 12px; color: rgba(255,255,255,0.7); line-height: 1.4; }
+    .ag-notif-text strong { color: #fff; font-weight: 500; }
+    .ag-notif-time { font-size: 10px; color: rgba(0,201,110,0.6); margin-left: auto; white-space: nowrap; flex-shrink: 0; }
+
+    /* DIVIDER */
+    .ag-divider { height: 1px; background: linear-gradient(90deg, transparent, rgba(0,201,110,0.3), transparent); margin: 0 40px; }
+
+    /* HOW */
+    .ag-how { padding: 70px 40px; max-width: 900px; margin: 0 auto; }
+    .ag-section-label { font-family: 'Syne', sans-serif; font-size: 10px; letter-spacing: 0.3em; text-transform: uppercase; color: rgba(255,255,255,0.25); text-align: center; margin-bottom: 14px; }
+    .ag-section-title { font-family: 'Syne', sans-serif; font-size: clamp(22px, 3.5vw, 34px); font-weight: 700; color: #fff; text-align: center; margin-bottom: 52px; }
+    .ag-section-title span { color: #00c96e; }
+    .ag-steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .ag-step { background: #111; padding: 32px 28px; border: 1px solid rgba(255,255,255,0.06); position: relative; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s; }
+    .ag-step.visible { opacity: 1; transform: translateY(0); }
+    .ag-step:hover { border-color: rgba(0,201,110,0.2); }
+    .ag-step-num { font-family: 'Syne', sans-serif; font-size: 48px; font-weight: 800; color: rgba(0,201,110,0.12); line-height: 1; margin-bottom: 16px; }
+    .ag-step-title { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+    .ag-step-desc { font-size: 13px; color: rgba(255,255,255,0.45); line-height: 1.7; font-weight: 300; }
+    .ag-step-line { position: absolute; top: 38px; right: -1px; width: 1px; height: 28px; background: #00c96e; }
+
+    /* WHY */
+    .ag-why { padding: 0 40px 70px; max-width: 900px; margin: 0 auto; }
+    .ag-why-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .ag-why-card { padding: 24px; border: 1px solid rgba(255,255,255,0.06); background: #0d0d0d; opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s; }
+    .ag-why-card.visible { opacity: 1; transform: translateY(0); }
+    .ag-why-card:hover { border-color: rgba(0,201,110,0.25); }
+    .ag-why-icon { width: 36px; height: 36px; background: rgba(0,201,110,0.1); border: 1px solid rgba(0,201,110,0.2); border-radius: 2px; display: flex; align-items: center; justify-content: center; margin-bottom: 14px; }
+    .ag-why-icon svg { width: 16px; height: 16px; stroke: #00c96e; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .ag-why-title { font-family: 'Syne', sans-serif; font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 8px; }
+    .ag-why-desc { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.7; font-weight: 300; }
+
+    /* PLANS */
+    .ag-plans { padding: 60px 24px 40px; max-width: 1100px; margin: 0 auto; }
+    .ag-plans-title { font-family: 'Syne', sans-serif; font-size: 10px; letter-spacing: 0.28em; text-transform: uppercase; color: rgba(255,255,255,0.25); text-align: center; margin-bottom: 40px; }
+    .ag-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    .ag-card { background: #111; padding: 32px 28px; position: relative; border: 1px solid rgba(255,255,255,0.06); opacity: 0; transform: translateY(20px); transition: opacity 0.6s ease, transform 0.6s ease, border-color 0.2s; }
+    .ag-card.visible { opacity: 1; transform: translateY(0); }
+    .ag-card:hover { border-color: rgba(0,201,110,0.3); transform: translateY(-4px); }
+    .ag-card.featured { background: #0d1f15; border-color: rgba(0,201,110,0.35); }
+    .ag-card.featured:hover { transform: translateY(-6px); }
+    .ag-card-badge { position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: #00c96e; color: #000; font-size: 9px; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase; padding: 4px 14px; border-radius: 999px; white-space: nowrap; }
+    .ag-plan-icon { font-size: 22px; margin-bottom: 16px; }
+    .ag-plan-name { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+    .ag-plan-price { font-family: 'Syne', sans-serif; font-size: 42px; font-weight: 800; color: #00c96e; line-height: 1; margin-bottom: 4px; }
+    .ag-plan-price span { font-size: 18px; font-weight: 400; color: rgba(255,255,255,0.4); }
+    .ag-plan-duration { font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.3); margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .ag-features { list-style: none; padding: 0; margin: 0 0 28px; display: flex; flex-direction: column; gap: 11px; }
+    .ag-feature { display: flex; align-items: flex-start; gap: 10px; font-size: 13px; color: rgba(255,255,255,0.65); line-height: 1.5; font-weight: 300; }
+    .ag-check { width: 16px; height: 16px; border-radius: 50%; background: rgba(0,201,110,0.15); border: 1px solid rgba(0,201,110,0.4); display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px; }
+    .ag-check::after { content: ''; width: 5px; height: 3px; border-left: 1.5px solid #00c96e; border-bottom: 1.5px solid #00c96e; transform: rotate(-45deg) translateY(-1px); display: block; }
+    .ag-btn { width: 100%; padding: 13px; font-family: 'Inter', sans-serif; font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: none; cursor: pointer; border-radius: 2px; transition: all 0.2s; }
+    .ag-btn-outline { background: transparent; color: rgba(255,255,255,0.6); border: 1px solid rgba(255,255,255,0.15); }
+    .ag-btn-outline:hover { border-color: #00c96e; color: #00c96e; }
+    .ag-btn-solid { background: #00c96e; color: #000; }
+    .ag-btn-solid:hover { background: #00e57a; }
+
+    /* CTA BOTTOM */
+    .ag-bottom { padding: 70px 40px; text-align: center; border-top: 1px solid rgba(255,255,255,0.06); margin-top: 60px; background: #0a0a0a; }
+    .ag-bottom h2 { font-family: 'Syne', sans-serif; font-size: clamp(24px, 4vw, 42px); font-weight: 800; color: #fff; margin-bottom: 14px; }
+    .ag-bottom h2 span { color: #00c96e; }
+    .ag-bottom p { color: rgba(255,255,255,0.4); font-size: 14px; margin-bottom: 32px; font-weight: 300; }
+    .ag-wa-btn { display: inline-flex; align-items: center; gap: 12px; background: #00c96e; color: #000; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-decoration: none; padding: 16px 36px; border-radius: 2px; transition: background 0.2s, transform 0.2s; cursor: pointer; border: none; animation: ctaPulse 2.5s ease-in-out infinite; }
+    .ag-wa-btn:hover { background: #00e57a; transform: scale(1.03); animation: none; }
+    @keyframes ctaPulse { 0%,100% { box-shadow: 0 0 0 0 rgba(0,201,110,0.4); } 50% { box-shadow: 0 0 0 10px rgba(0,201,110,0); } }
+    .ag-wa-icon { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* FOOTER */
+    .ag-footer { padding: 24px 48px; border-top: 1px solid rgba(255,255,255,0.06); display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .ag-footer p { font-size: 11px; color: rgba(255,255,255,0.2); letter-spacing: 0.04em; }
+
+    /* RESPONSIVE */
+    @media (max-width: 700px) {
+      .ag-nav { padding: 16px 20px; }
+      .ag-hero { padding: 50px 20px 40px; }
+      .ag-how, .ag-why { padding-left: 20px; padding-right: 20px; }
+      .ag-steps, .ag-why-grid, .ag-grid { grid-template-columns: 1fr; }
+      .ag-step-line { display: none; }
+      .ag-footer { padding: 20px; flex-direction: column; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="ag-nav">
+    <div class="ag-logo-text">AUMENT</div>
+    <button class="ag-nav-cta" onclick="window.open('https://wa.me/5491123500034','_blank')">Contactar ahora</button>
+  </nav>
+
+  <!-- TICKER -->
+  <div class="ag-ticker">
+    <div class="ag-ticker-track">
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Crecimiento real</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Seguidores verificados</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>CM exclusivo</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Resultados en días</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Publicidad diaria</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Segmentación personalizada</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Diseño gráfico incluido</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Crecimiento real</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Seguidores verificados</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>CM exclusivo</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Resultados en días</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Publicidad diaria</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Segmentación personalizada</span>
+      <span class="ag-ticker-item"><span class="ag-ticker-dot"></span>Diseño gráfico incluido</span>
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="ag-hero">
+    <div class="ag-hero-tag">
+      <span class="ag-hero-dot"></span>
+      Crecimiento real · Resultados garantizados
+    </div>
+    <div class="ag-logo-wrap">
+      <div class="ag-globe">
+        <div class="ag-globe-circle"></div>
+        <div class="ag-globe-line"></div>
+        <div class="ag-globe-arc"></div>
+        <div class="ag-globe-text">AUMENT<br/>AGENCY</div>
+      </div>
+    </div>
+    <h1>Hacemos crecer<br/><span>tu marca personal</span></h1>
+    <p class="ag-hero-sub">Publicidad diaria, segmentación personalizada y un equipo dedicado para que llegues a quien tiene que verte.</p>
+    <div class="ag-live">
+      <span class="ag-live-dot"></span>
+      <span class="ag-live-text">Seguidores conseguidos hoy:</span>
+      <span class="ag-live-num" id="liveCounter">0</span>
+    </div>
+    <div class="ag-notif-wrap">
+      <div class="ag-notif" id="notifBox">
+        <div class="ag-notif-avatar" id="notifAvatar">MG</div>
+        <div class="ag-notif-text" id="notifText"><strong>@mariagomez</strong> acaba de alcanzar 5.000 seguidores</div>
+        <div class="ag-notif-time">ahora</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ag-divider"></div>
+
+  <!-- HOW IT WORKS -->
+  <section class="ag-how">
+    <p class="ag-section-label">El proceso</p>
+    <h2 class="ag-section-title">Simple, rápido y <span>efectivo</span></h2>
+    <div class="ag-steps">
+      <div class="ag-step" data-delay="0">
+        <div class="ag-step-num">01</div>
+        <div class="ag-step-title">Nos contactás</div>
+        <div class="ag-step-desc">Hablamos por WhatsApp, entendemos tu marca y elegimos juntos el plan que mejor se adapta a tus objetivos.</div>
+        <div class="ag-step-line"></div>
+      </div>
+      <div class="ag-step" data-delay="150">
+        <div class="ag-step-num">02</div>
+        <div class="ag-step-title">Arrancamos</div>
+        <div class="ag-step-desc">Tu CM exclusivo toma el control. Publicidad diaria segmentada para llegar a la audiencia correcta desde el día uno.</div>
+        <div class="ag-step-line"></div>
+      </div>
+      <div class="ag-step" data-delay="300">
+        <div class="ag-step-num">03</div>
+        <div class="ag-step-title">Ves los resultados</div>
+        <div class="ag-step-desc">Seguidores reales, presencia sólida y una marca personal que comunica quién sos y a dónde vas.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section class="ag-why">
+    <div class="ag-why-grid">
+      <div class="ag-why-card" data-delay="0">
+        <div class="ag-why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <div class="ag-why-title">Seguidores reales</div>
+        <div class="ag-why-desc">Nada de bots ni atajos. Crecimiento orgánico a través de publicidad bien segmentada.</div>
+      </div>
+      <div class="ag-why-card" data-delay="150">
+        <div class="ag-why-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+        </div>
+        <div class="ag-why-title">Resultados en días</div>
+        <div class="ag-why-desc">Desde el día uno tu cuenta empieza a crecer. Sin esperas, sin procesos lentos.</div>
+      </div>
+      <div class="ag-why-card" data-delay="300">
+        <div class="ag-why-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <div class="ag-why-title">Equipo dedicado</div>
+        <div class="ag-why-desc">Un CM exclusivo para tu cuenta. No sos un número más — tu marca es nuestra prioridad.</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ag-divider"></div>
+
+  <!-- PLANS -->
+  <section class="ag-plans">
+    <p class="ag-plans-title">Elegí tu plan de crecimiento</p>
+    <div class="ag-grid">
+
+      <div class="ag-card" data-delay="0">
+        <div class="ag-plan-icon">🥉</div>
+        <div class="ag-plan-name">Bronce</div>
+        <div class="ag-plan-price">$250 <span>usd</span></div>
+        <div class="ag-plan-duration">~20 días · hasta 5.000 seguidores</div>
+        <ul class="ag-features">
+          <li class="ag-feature"><span class="ag-check"></span>Publicidad diaria hasta 5k seguidores nuevos</li>
+          <li class="ag-feature"><span class="ag-check"></span>Segmentación personalizada</li>
+          <li class="ag-feature"><span class="ag-check"></span>Community Manager exclusivo</li>
+        </ul>
+        <button class="ag-btn ag-btn-outline" onclick="window.open('https://wa.me/5491123500034?text=Hola%2C+me+interesa+el+Plan+Bronce+de+%24250usd','_blank')">Quiero este plan</button>
+      </div>
+
+      <div class="ag-card featured" data-delay="150">
+        <div class="ag-card-badge">Más popular</div>
+        <div class="ag-plan-icon">🥇</div>
+        <div class="ag-plan-name">Gold</div>
+        <div class="ag-plan-price">$400 <span>usd</span></div>
+        <div class="ag-plan-duration">~45 días · hasta 10.000 seguidores</div>
+        <ul class="ag-features">
+          <li class="ag-feature"><span class="ag-check"></span>Publicidad diaria hasta 10k seguidores nuevos</li>
+          <li class="ag-feature"><span class="ag-check"></span>Segmentación personalizada</li>
+          <li class="ag-feature"><span class="ag-check"></span>Community Manager exclusivo</li>
+          <li class="ag-feature"><span class="ag-check"></span>Equipo de diseño gráfico para posts y reels</li>
+        </ul>
+        <button class="ag-btn ag-btn-solid" onclick="window.open('https://wa.me/5491123500034?text=Hola%2C+me+interesa+el+Plan+Gold+de+%24400usd','_blank')">Quiero este plan</button>
+      </div>
+
+      <div class="ag-card" data-delay="300">
+        <div class="ag-plan-icon">💎</div>
+        <div class="ag-plan-name">Platino</div>
+        <div class="ag-plan-price">$800 <span>usd</span></div>
+        <div class="ag-plan-duration">~60 días · hasta 30.000 seguidores</div>
+        <ul class="ag-features">
+          <li class="ag-feature"><span class="ag-check"></span>Publicidad diaria hasta 30k seguidores nuevos</li>
+          <li class="ag-feature"><span class="ag-check"></span>Segmentación personalizada</li>
+          <li class="ag-feature"><span class="ag-check"></span>Community Manager exclusivo</li>
+          <li class="ag-feature"><span class="ag-check"></span>Equipo de diseño gráfico para posts y reels</li>
+          <li class="ag-feature"><span class="ag-check"></span>Armado de Linktree</li>
+        </ul>
+        <button class="ag-btn ag-btn-outline" onclick="window.open('https://wa.me/5491123500034?text=Hola%2C+me+interesa+el+Plan+Platino+de+%24800usd','_blank')">Quiero este plan</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="ag-bottom">
+    <h2>¿Listo para <span>crecer</span>?</h2>
+    <p>Escribinos por WhatsApp y te asesoramos sin compromiso.</p>
+    <button class="ag-wa-btn" onclick="window.open('https://wa.me/5491123500034?text=Hola%2C+quiero+info+sobre+los+planes+de+crecimiento','_blank')">
+      <svg class="ag-wa-icon" viewBox="0 0 24 24" fill="#000">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </svg>
+      Hablar por WhatsApp
+    </button>
+  </section>
+
+  <footer class="ag-footer">
+    <p>© 2025 Aument Agency · Todos los derechos reservados</p>
+    <p>+54 9 11 2350-0034</p>
+  </footer>
+
+  <script>
+    // Notifications
+    const notifications = [
+      { avatar: 'MG', text: '<strong>@mariagomez</strong> acaba de alcanzar 5.000 seguidores', time: 'ahora' },
+      { avatar: 'JR', text: '<strong>@juanramos</strong> consiguió 300 seguidores hoy', time: '1 min' },
+      { avatar: 'SL', text: '<strong>@sofiluna</strong> activó el Plan Gold', time: '2 min' },
+      { avatar: 'PA', text: '<strong>@pabloart</strong> alcanzó 10.000 seguidores', time: '3 min' },
+      { avatar: 'VT', text: '<strong>@valentina.t</strong> consiguió 500 seguidores hoy', time: '4 min' },
+      { avatar: 'CR', text: '<strong>@carlosrivas</strong> activó el Plan Platino', time: '5 min' },
+    ];
+    let notifIndex = 0;
+    const notifBox = document.getElementById('notifBox');
+    function showNotif() {
+      const n = notifications[notifIndex % notifications.length];
+      document.getElementById('notifAvatar').textContent = n.avatar;
+      document.getElementById('notifText').innerHTML = n.text;
+      notifBox.querySelector('.ag-notif-time').textContent = n.time;
+      notifBox.classList.add('show');
+      setTimeout(() => notifBox.classList.remove('show'), 3200);
+      notifIndex++;
+    }
+    setTimeout(showNotif, 1800);
+    setInterval(showNotif, 5000);
+
+    // Live counter
+    let count = Math.floor(Math.random() * 800) + 1200;
+    const counterEl = document.getElementById('liveCounter');
+    counterEl.textContent = count.toLocaleString('es-AR');
+    setInterval(() => {
+      count += Math.floor(Math.random() * 4) + 1;
+      counterEl.textContent = count.toLocaleString('es-AR');
+    }, 1800);
+
+    // Scroll reveal
+    const revealEls = document.querySelectorAll('.ag-step, .ag-why-card, .ag-card');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const delay = parseInt(entry.target.dataset.delay) || 0;
+          setTimeout(() => entry.target.classList.add('visible'), delay);
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+    revealEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>
